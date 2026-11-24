@@ -19,7 +19,7 @@ You should not run an alternative test if you find some problems with the assump
 
 ## Data dictionary
 
-In a separate file, prepare a data dictionary using the general structure and order that you have seen in class. This should be a text file with a yaml extension. Let me know if I can make your dataset available for future students or if it is not to be shared for whatever reason. Your grade will not depend on whether you can share your data dictionary with future students.
+In a separate file, prepare a data dictionary using the general structure and order that you have seen in class. You can create your data dictionary as a text file or a yaml file, but please convert it to pdf format before submitting it on Canvas. Let me know if I can make your dataset available for future students or if it is not to be shared for whatever reason. Your grade will not depend on whether you can share your data dictionary with future students.
 
 Key elements in a data dictionary include
 
