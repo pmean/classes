@@ -1,0 +1,68 @@
+---
+title: "See bottom of file for title"
+format: 
+  revealjs:
+    slide-number: true
+    embed-resources: true
+params:
+  topic_01: "Chi-squared test of independence"
+  topic_02: "Odds ratio and relative risk"
+  topic_03: "R code"
+  topic_04: "Your homework"
+editor: source
+---
+
+## Topics to be covered
+
+```{r}
+# A small section of R code to kick start the params.
+```
+
+-   What you will learn
+    -   `r params$topic_01`
+    -   `r params$topic_02`
+    -   `r params$topic_03`
+    -   `r params$topic_04`
+
+{{< include _b1-14-01.qmd >}}
+
+## Break #1
+
+-   What you have learned
+    -   `r params$topic_01`
+-   What's coming next
+    -   `r params$topic_02`
+
+{{< include _b1-14-02.qmd >}}
+
+## Break #2
+
+-   What you have learned
+    -   `r params$topic_02`
+-   What's coming next
+    -   `r params$topic_03`
+
+{{< include _b1-14-03.qmd >}}
+
+## Break #3
+
+-   What you have learned
+    -   `r params$topic_03`
+-   What's coming next
+    -   `r params$topic_04`
+
+{{< include _b1-14-04.qmd >}}
+
+## Summary
+-   What you have learned
+    -   `r params$topic_01`
+    -   `r params$topic_02`
+    -   `r params$topic_03`
+    -   `r params$topic_04`
+
+<!---Put the title down here to override the include files.--->
+
+---
+title: "MEDB 5501, Module 14"
+date: 2024-12-02
+---

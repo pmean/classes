@@ -1,0 +1,15 @@
+---
+title: "14-03, R code"
+format: 
+  revealjs:
+    slide-number: true
+    embed-resources: true
+editor: source
+---
+
+```{r}
+#| label: 14-03-code
+#| output: asis
+partition_qmd("simon-5501-14-titanic.qmd") |>
+  cat(sep="\n")
+```

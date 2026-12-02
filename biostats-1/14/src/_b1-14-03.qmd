@@ -7,9 +7,15 @@ format:
 editor: source
 ---
 
-```{r}
-#| label: 14-03-code
-#| output: asis
-partition_qmd("simon-5501-14-titanic.qmd") |>
-  cat(sep="\n")
-```
+## Live demo of R code for logistic regression
+
+-   Code
+    -   [simon-5501-14-demo.qmd][ref-code]
+-   Data
+    -   [breast-feeding-preterm.csv][ref-csv]
+-   Dictionary
+    -   [breast-feeding-preterm.yaml][ref-yaml]
+
+[ref-code]: https://github.com/pmean/classes/blob/master/biostats-1/14/src/simon-5501-14-demo.qmd
+[ref-csv]: https://github.com/pmean/data/blob/main/files/breast-feeding-preterm.csv
+[ref-yaml]: https://github.com/pmean/data/blob/main/files/breast-feeding-preterm.yaml

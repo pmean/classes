@@ -1,5 +1,5 @@
 ---
-title: "14-02, The two by two crosstabulation"
+title: "14-02, Linear on a log odds scale"
 format: 
   revealjs:
     slide-number: true
@@ -7,237 +7,237 @@ format:
 editor: source
 ---
 
+
+## A bad joke and a warning
+
+-   Risk of death during surgery = 60%
+-   Older age doubles the risk
+-   What does a 120% risk of mortality mean?
+
+![](../images/gail.jpg)
+
+::: {.notes}
+I tell a joke that is loosely based on a comment by a famous statistician, Mitch Gail, who is pictured here. This photo came from a nice note from the National Cancer Institute on his retirement in 2025.
+
+National Cancer Institute, "Mitchell Gail Retires from the NIH", 2025-09-02. Available in [html format][ref-nci-2025]
+
+[ref-nci-2025]: https://dceg.cancer.gov/news-events/news/2025/mitchell-gail-retires
+
+Anyway, here is the joke that I adapted.
+
+A doctor is advising her patient about the risks of an upcoming surgery. She warned that the probability that the patient would die during surgery was 60%. Then she looked up an said, no wait, the risk is twice as big in your demographic group. The chances that you will die during surgery is actually 120%. The patient seemed a bit confused. I know what a 100% risk of mortality would be—I’m a goner. But what would a 120% risk of mortality be? The doctor replied, that is a fate worse than death.
+:::
+
+## A linear model for probability
+
+-   BF = breast feeding at hospital discharge
+    -   0 = no
+    -   1 = yes
+-   GA = gestational age (in weeks)
+-   A linear model for probability
+    -   prob BF = a + b*GA
+    
+::: {.notes}
+
+A linear model would presume that the probability of BF increases as a linear function of GA. You can represent a linear function algebraically as
+
+This means that each unit increase in GA would add b percentage points to the probability of BF.
+:::
+
+## A specific linear model for probability
+
+-  Prob BF = 4 + 2*GA
+
+\begin{matrix}
+GA & Prob\ BF\\
+28 & 60\%\\
+29 & 62\%\\
+30 & 64\%\\
+31 & 66\%\\
+32 & 68\%\\
+33 & 70\%\\
+34 & 72\%
+\end{matrix}
+
+::: {.notes}
+This table represents the linear function
+
+prob BF = 4 + 2*GA
+
+which means that you can get the probability of BF by doubling GA and adding 4. So an infant with a gestational age of 30 would have a probability of 4+2*30 = 64.
+
+A simple interpretation of this model is that each additional week of GA adds an extra 2% to the probability of BF. We could call this an additive probability model.
+
+I'm not an expert on BF; what little experience I've had with the topic occurred over 40 years ago. But I do know that an additive probability model tends to have problems when you get probabilities close to 0% or 100%.
+:::
+
+## A linear model gone bad
+
+-  Prob BF = 4 + 3*GA
+
+\begin{matrix}
+GA & Prob\ BF\\
+28 & 88\%\\
+29 & 91\%\\
+30 & 94\%\\
+31 & 97\%\\
+32 & 100\%\\
+33 & 103\%\\
+34 & 106\%
+\end{matrix}
+
+::: {.notes}
+Let's change the linear model slightly to the following:
+
+prob BF = 4 + 3*GA
+
+This model would produce a table of probabilities that includes predictions of 103% and 106%. This is the reason to avoid using a additive model for estimating probabilities. In particular, try to avoid using an additive model for probabilities. It might be reasonalbe if you could guarantee that all of your estimated probabilities would be between 20% and 80%.
+:::
+
+## A multiplicative model for probability
+
+\begin{matrix}
+GA & Prob\ BF\\
+28 & 0.1\%\\
+29 & 0.3\%\\
+30 & 0.9\%\\
+31 & 2.7\%\\
+32 & 8.1\%\\
+33 & 24.3\%\\
+34 & 72.9\%
+\end{matrix}
+
+::: {.notes}
+It's worthwhile to consider a different model here, a multiplicative model for probability, even though it suffers from the same problems as the additive model.
+
+In a multiplicative model, you change the probabilities by multiplying rather than adding. Here's a simple example.
+
+In this example, each extra week of GA produces a tripling in the probability of BF. Contrast this to the linear models shown above, where each extra week of GA adds 2% or 3% to the probability of BF.
+
+A multiplicative model can't produce any probabilities less than 0%, but it's pretty easy to get a probability bigger than 100%. A multiplicative model for probability could be considered if you have good reason to expect that all of the probabilities are small, say less than 20%.
+:::
+
+## A multiplicative model for odds
+
+\begin{matrix}
+GA & Odds\ BF\\
+28 & 27\ to\ 1\ against\ (0.037)\\
+29 & 9\ to\ 1\ against\ (0.111)\\
+30 & 3\ to\ 1\ against\ (0.333)\\
+31 & 1\ to\ 1\ or\ even\ odds\ (1)\\
+32 & 3\ to\ 1\ in\ favor\ (3)\\
+33 & 9\ to\ 1\ in\ favor\ (9)\\
+34 & 27\ to\ 1\ in\ favor\ (27)
+\end{matrix}
+
+::: {.notes}
+Let's consider a multiplicative model for the odds (not the probability) of BF.
+
+This model implies that each additional week of GA triples the odds of BF. A multiplicative model for odds is nice because it can't produce any meaningless estimates.
+:::
+
+## An additive model for log odds
+
+\begin{matrix}
+GA & Odds\ BF & Log\ odds\\
+28 & 27\ to\ 1\ against\ (0.037) & -3.3\\
+29 & 9\ to\ 1\ against\ (0.111) & -2.2\\
+30 & 3\ to\ 1\ against\ (0.333) & -1.1\\
+31 & 1\ to\ 1\ or\ even\ odds\ (1) & 0.0\\
+32 & 3\ to\ 1\ in\ favor\ (3) & 1.1\\
+33 & 9\ to\ 1\ in\ favor\ (9) & 2.2\\
+34 & 27\ to\ 1\ in\ favor\ (27) & 3.3
+\end{matrix}
+
+::: {.notes}
+It's interesting to look at how the logarithm of the odds behave.
+
+Notice that an extra week of GA adds 1.1 units to the log odds. 
+
+When you take the logarithm of the odds, you convert a multiplicative model to an additive model. Every three fold change in the odds translates to a difference of 1.1 on the log odds scale.
+
+So you can describe this model as linear (additive) in the log odds. When you run a logistic regression model in R or other statistical software, it uses a model just like this, a model that is linear on the log odds scale. This may not seem too important now, but when you look at the output, you need to remember that R presents all of the results in terms of log odds. If you want to see results in terms of probabilities instead of logs, you have to transform your results.
+:::
+
+
+## Converting odds to probability
+
+\begin{matrix}
+GA & Odds\ BF & Prob\ BF\\
+28 & 27\ to\ 1\ against\ (0.037) & 3.6\%\\
+29 & 9\ to\ 1\ against\ (0.111) & 10.0\%\\
+30 & 3\ to\ 1\ against\ (0.333) & 25.0\%\\
+31 & 1\ to\ 1\ or\ even\ odds\ (1) & 50.0\%\\
+32 & 3\ to\ 1\ in\ favor\ (3) & 75.0\%\\
+33 & 9\ to\ 1\ in\ favor\ (9) & 90.0\%\\
+34 & 27\ to\ 1\ in\ favor\ (27) & 96.4\%
+\end{matrix}
+
+::: {.notes}
+Let's look at how the probabilities behave in this model.
+
+Notice that even when the odds get as large as 27 to 1, the probability still stays below 100%. Also notice that the probabilities change in neither an additive nor a multiplicative fashion.
+:::
+
+## The S-shaped curve
+
 ```{r}
-#| label: 14-02-dictionary
-#| message: false
+#| label: graph
 #| warning: false
-library(tidyverse)
+
+library(ggplot2)
+
+n_points <- 11
+
+x <- seq(26, 36, by=0.0625)
+y <- 3^(x-31)
+y <- y/(1+y)
+tx <- rep(NA, length(x))
+tx[x %in% 28:34] <- "+"
+
+data.frame(x, y, tx) |>
+  ggplot() +
+  aes(x=x, y=y, label=tx) +
+  geom_line() +
+  geom_text(size=10) +
+  scale_y_continuous(breaks=(0:10)/10) +
+  labs(
+    x="Gestational age (weeks)",
+    y="Probability of breast feeding",
+    caption="Simon, 2026-12-02")
 ```
 
-## The crosstabulation of two binary variables, 1
+::: {.notes}
+A graph shows what is happening.
 
-```{}
-             Good      Bad
-			Outcome  Outcome
-Placebo        a        b
-Treated        c        d
-```
-
--   a, number of placebo patients with good outcome
--   b, number of placebo patients with bad outcome
--   c, number of treated patients with good outcome
--   d, number of treated patients with bad outcome
-
-:::notes
-One of the most common tables you will see in Statistics is the 2 by 2 crosstabulation. This table shows the counts associated with the combination of the outcome and the treatment group. Is the risk of a bad outcome different between the two treatment groups?
+The probabilities follow an S-shaped curve that is characteristic of all logistic regression models. The curve levels off at zero on one side and at one on the other side. This curve ensures that the estimated probabilities are always between 0% and 100%.
 :::
 
-## The crosstabulation of two binary variables, 2
+## Interpretation of the model
 
--   Note: rows could be
-    -   Exposed/Unexposed
-	-   Female/Male
-	-   Old/Young
-	-   Many other possibilities
-	
-:::notes
-This table appears in many other contexts. You might want to compare people exposed to an environmental hazard to unexposed people. You might want to compare demographic groups: females to males, old to young, etc. There are many other possibilities.
-:::
+-   Population model
+    -   $log(\frac{\pi}{1-\pi}) = \beta_0+\beta_1 X$
+    -   R uses natural logarithm (base e)
+-   Sample estimates
+    -   $b_0$, estimated log odds when X=0
+    -   $b_1$, estimated change in log odds when X increases by one unit  
+-   Back transformed value
+    -   $exp(b_1)$, estimated odds ratio when X increases by one unit
+    
+## If X is an indicator variable
 
-## Example: Titanic data
+-   Sample estimates
+    -   $b_0$, estimated log odds for the reference category
+    -   $b_1$, estimated change in log odds when X switches to the opposite category
+-   Back transformed value
+    -   $Exp(b_1)$, estimated odds ratio
 
--   Crosstabulation
+## Confidence interval
 
-```{r}
-#| label: 14-02-crosstabulaton-1
-load("../data/titanic.RData")
-table1 <- xtabs(~sex+survived, data=ti)
-table1
-```
-
-:::notes
-This is an example of a crosstabulation. The number in the upper left corner, 308, represents the number of female passengers who survived (did not die). This includes Kate Winslet. The number in the lower right corner, 709, represents then number of male passengers who did not survive. This includes, sad to say, Leonardo diCaprio.
-:::
-
-## Odds ratio
-
-```{}
-             Good      Bad
-            Outcome  Outcome  Odds
-Placebo        a        b     b/a
-Treated        c        d     d/c
-
-```
-
--   Odds ratio = $\frac{d/c}{b/a} = \frac{ad}{bc}$
-
-:::notes
-The odds are the number of bad outcomes divided by the number of good outcomes. The ratio of these odds is the odds ratio.
-
-You may sometimes see the odds ratio computed as the product of the diagonal entries divided by the product of the off-diagonal entries.
-:::
-
-## Relative risk (Risk ratio)
-
-```{}
-             Good      Bad
-            Outcome  Outcome  Probabililty
-Placebo        a        b     b/(a+b)
-Treated        c        d     d/(c+d)
-
-```
-
--   Relative risk = $\frac{\frac{b}{a+b}}{\frac{d}{c+d}}$
-
-:::notes
-The odds are the number of bad outcomes divided by the number of good outcomes. The ratio of these odds is the odds ratio.
-
-You may sometimes see the odds ratio computed as the product of the diagonal entries divided by the product of the off-diagonal entries.
-:::
-
-## Using odds
-
--   Three to one in favor of victory
-    -   Expect three wins for every loss
--   Four to one odds against victory
-    -   Expect four losses for every win
--   Odds = Prob / (1- Prob)
--   Prob = Odds / (Odds + 1)
-
-::: notes
-*Speaker notes*
-
-The relationship between odds and probability Another approach is to try to model the odds rather than the probability of BF. You see odds mentioned quite frequently in gambling contexts. If the odds are three to one in favor of your favorite football team, that means you would expect a win to occur about three times as often as a loss. If the odds are four to one against your team, you would expect a loss to occur about four times as often as a win.
-
-You need to be careful with odds. Sometimes the odds represent the odds in favor of winning and sometimes they represent the odds against winning. Usually it is pretty clear from the context. When you are told that your odds of winning the lottery are a million to one, you know that this means that you would expect to having a losing ticket about a million times more often than you would expect to hit the jackpot.
-
-It's easy to convert odds into probabilities and vice versa. With odds of three to one in favor, you would expect to see roughly three wins and only one loss out of every four attempts. In other words, your probability for winning is 0.75.
-
-If you expect the probability of winning to be 20%, you would expect to see roughly one win and four losses out of every five attempts. In other words, your odds are 4 to 1 against.
-
-The formulas for conversion are
-
-odds = prob / (1-prob)
-
-and
-
-prob = odds / (1+odds).
-
-In medicine and epidemiology, when an event is less likely to happen and more likely not to happen, we represent the odds as a value less than one. So odds of four to one against an event would be represented by the fraction 1/5 or 0.2. When an event is more likely to happen than not, we represent the odds as a value greater than one. So odds of three to one in favor of an event would be represented simply as an odds of 3. With this convention, odds are bounded below by zero, but have no upper bound.
-:::
-
-## Ambiguity in odds
-
--   "In favor" versus "Against"
--   "Good" outcome versus "Bad" outcome
--   Get clues from the context
-    -   Example: chances of winning the lottery (million to one)
-        -   One million winners for every loser?
-        -   One million losers for every winner?
-
-## Example of odds and probability
-
-![Odds for winning election to U.S. president in 2024](../images/presidential-odds.png){fig-align="left"}
-
--   Biden: $\frac{8/13}{1 + 8/13} = \frac{8}{21} = 0.381$
--   Trump: $\frac{1/3}{1 + 1/3} = \frac{1}{4} = 0.25$
--   DeSantis: $\frac{1/16}{1+1/16} = \frac{1}{17} = 0.059$
-
-::: notes
-*Speaker notes*
-
-To convert from odds to probability, use the formula odds/(1+odds). You have to flip these around because 40 to 1 odds does not mean that Michelle Obama has 40 chances to win for every one chance of a loss.
-
-Table downloaded from oddschecker.com
-:::
-
-## Probability of winning 2022 World Cup
-
-::: columns
-::: {.column width="50%"}
-```         
-Brazil: 30.8%
-Argentina: 18.2%
-France: 16.7%
-Spain: 13.3%
-England: `10%
-Portugal: 7.7%
-Netherlands: 5.3%
-Croatia: 2.8%
-```
-
-Argentina: $\frac{0.182}{1-0.182} = 0.2225 \approx 2/9$
-
-France: $\frac{0.167}{1-0.167} = 0.2004 \approx 1/5$
-:::
-
-::: {.column width="50%"}
-```         
-Switzerland: 1.5%
-Japan: 1.5%
-Morocco: 1.2%
-USA: 1.1%
-Senegal: 1%
-South Korea: 0.67%
-Poland: 0.55%
-Australia: 0.5%
-```
-:::
-:::
-
-::: notes
-*Speaker notes*
-
-These probabilities were computed from a table of odds posted at the beginning of the round of 16 for the football world cup. Convert these back to odds.
-
-These odds were taken from a December 2, 2022 blog post on the DraftKings website.
-:::
-
-## Odds against winning 2022 football World Cup
-
-::: columns
-::: {.column width="50%"}
-```         
-Brazil: 9 to 4
-Argentina: 9 to 2
-France: 5 to 1
-Spain: 13 to 2
-England: 9 to 1
-Portugal: 12 to 1
-Netherlands: 18 to 1
-Croatia: 35 to 1
-```
-:::
-
-::: {.column width="50%"}
-```         
-Switzerland: 65 to 1
-Japan: 65 to 1
-Morocco: 80 to 1
-USA: 90 to 1
-Senegal: 100 to 1
-South Korea: 150 to 1
-Poland: 180 to 1
-Australia: 200 to 1
-```
-:::
-:::
-
-::: notes
-*Speaker notes*
-
-Here are all the odds. Notice that the United States was rightfully given almost no chance of winning. But wait until the women's football World Cup.
-:::
-
-## Odds for Titanic
-
-```{}
-        survived
-sex       yes   no  odds
-  female  308  154  154/308 = 0.5
-  male    142  709  709/142 = 4.993
-  
-Odds ratio = 4.993 / 0.5 = 9.986
-
-Odds ratio = 308*709 / 154*142 = 9.986
-```
+-   1-$\alpha$ confidence interval for $\beta_1$
+    -   Lower limit = $b_1-Z_{1-\alpha/2}\ se$
+    -   Upper limit = $b_1+Z_{1-\alpha/2}\ se$
+-   1-$\alpha$ confidence interval for odds ratio 
+    -   Back transformed interval
+    -   Exp(Lower limit) to Exp(Upper limit)
+    -   Does this interval contain the value of 1?

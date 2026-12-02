@@ -5,10 +5,9 @@ format:
     slide-number: true
     embed-resources: true
 params:
-  topic_01: "Chi-squared test of independence"
-  topic_02: "Odds ratio and relative risk"
+  topic_01: "Limitations of previous tests"
+  topic_02: "Linear on a log odds scale"
   topic_03: "R code"
-  topic_04: "Your homework"
 editor: source
 ---
 
@@ -22,7 +21,6 @@ editor: source
     -   `r params$topic_01`
     -   `r params$topic_02`
     -   `r params$topic_03`
-    -   `r params$topic_04`
 
 {{< include _b1-14-01.qmd >}}
 
@@ -35,34 +33,15 @@ editor: source
 
 {{< include _b1-14-02.qmd >}}
 
-## Break #2
-
--   What you have learned
-    -   `r params$topic_02`
--   What's coming next
-    -   `r params$topic_03`
-
-{{< include _b1-14-03.qmd >}}
-
-## Break #3
-
--   What you have learned
-    -   `r params$topic_03`
--   What's coming next
-    -   `r params$topic_04`
-
-{{< include _b1-14-04.qmd >}}
-
 ## Summary
 -   What you have learned
     -   `r params$topic_01`
     -   `r params$topic_02`
     -   `r params$topic_03`
-    -   `r params$topic_04`
 
 <!---Put the title down here to override the include files.--->
 
 ---
-title: "MEDB 5501, Module 14"
-date: 2024-12-02
+title: "simon-5501-14-slides"
+date: 2026-12-01
 ---

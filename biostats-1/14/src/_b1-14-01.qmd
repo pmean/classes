@@ -1,5 +1,5 @@
 ---
-title: "14-01, Chi-squared test of independence"
+title: "14-01, Limitations of previous tests for categorical outcomes"
 format: 
   revealjs:
     slide-number: true
@@ -7,149 +7,89 @@ format:
 editor: source
 ---
 
-```{r}
-#| label: 14-01-setup
-#| message: false
-#| warning: false
-library(tidyverse)
-```
+## Test of two proportions model, 1
 
-```{r}
-#| label: 14-01-titanic-yaml
-#| output: asis
-load("../../../general/chopper.RData")
-partition_yaml("titanic.yaml") |>
-	cat(sep="\n")
-```
-
-## Crosstabulation with row and column totals
-
--   Counts
-
-```{r}
-#| label: 14-01-crosstabulaton-1
-load("../data/titanic.RData")
-table1 <- xtabs(~sex+survived, data=ti)
-table2 <- addmargins(table1)
-table2
-```
-
--   Cell percents
-
-```{r}
-#| label: 14-01-crosstabulaton-2
-table3 <- table2/1313
-table3
-
-```
-
-## Conditional probability
-
--   $P[A|B] = \frac{P[A \cap B]}{P[B]}$
-    -   Read $P[A|B]$ as probability of A given B
-    -   Read $P[A \cap B]}$ and probability of A and B
-    -   Note: $P[A|B] \ne P[B|A]$
-
-## What does independence mean?
-
--   $P[A|B] = P[A]$
--   Equivalent definition of independence
-    -   $P[A \cap B] = P[A] \times P[B]$
-
-## Positive association
-
--   $P[A|B] > P[A]$
--   $P[A \cap B] > P[A] \times P[B]$
-    -   Change direction for negative association
-
-## Expected counts
-
-```{}
-             Good      Bad
-            Outcome  Outcome     Total
-Placebo        ?        ?       (a+b)/n
-Treated        ?        ?       (c+d)/n
-Total       (a+c)/n  (b+d)/n       1
-
-where n=a+b+c+d
-
-```
-
--   $E_{11}=n\times\frac{a+b}{n}\times\frac{a+c}{n}$
-    -   $E_{12},\ E_{21},\ E_{22}$ are defined similarly
-
-## Expected counts for Titanic data
-
-```{}
-        survived
-sex            yes        no       Sum
-  female                     0.3518660
-  male                       0.6481340
-  Sum    0.3427266 0.6572734 1.0000000
-```
-
--   $E_{11}$ = 1313 $\times$ 0.3518660 $\times$ 0.3427266 = `r 1313*0.3518660*0.3427266`
--   $E_{12}$ = `r 1313*0.3518660*0.6572734`  
--   $E_{21}$ = `r 1313*0.6481340*0.3427266`
--   $E_{22}$ = `r 1313*0.6481340*0.6572734`  
-
-##  Expected counts for Titanic data
-
--   Observed counts
-
-```{r}
-#| label: 14-01-observed
-m1 <- chisq.test(table1, correct=FALSE)
-m1$observed
-```
-
--   Expected counts
-
-```{r}
-#| label: 14-01-expected
-m1$expected
-```
-
-## Test statistic
-
--   $H_0:\ Independence$
--   $H_1:\ Dependence$
-    -   $T=\Sigma_i \Sigma_j \frac{(O_{ij}-E_{ij})^2}{E_{ij}}$
-    -   p-value = $P[T > \chi^2(df=1)]$
-        -   Accept $H_0$ if T < $\chi^2(1-\alpha, df=1)$
-        -   Accept $H_0$ if p-value > $\alpha$
+-   Hypothesis
+    -   $H_0:\ \pi_1 - \pi_2 = 0$
+    -   $H_1:\ \pi_1 - \pi_2 \ne 0$
+-   Sample
+    -   $p_1$ is proportion in first sample
+    -   $p_2$ is proportion in second sample.
     
-## Example with Titanic data
-
--   $H_0:$ Mortality is independent of sex
--   $H_1:$ Mortality is related to sex
-    
-```{r}
-#| label: 14-02-chi-squared
-#| echo: true
-m1 <- chisq.test(table1, correct=FALSE)
-m1
-```
-
-:::notes
-Since the test statistic is a lot larger than the degrees of freedom and since the p-value is small, reject the null hypothesis and conclude that there is a relationship between sex and survival.
+::: {.notes}
+In the previous module, you learned about the test of two proportions. There are two parameters, pi1 and pi2 that represent the proportion of successes in the first and second populations. The populations are very large. So large, that you can't compute these two proportions. Instead you take a small representative samples of each population and compute the proportions, p1 and p2, in those two samples. Notice that we are following the convention that Greek letters represent parameters, numbers computed from a population and usually unknown. Roman letters represent statistics, numbers computed from a sample that you can use to draw inferences about the unknown population parameters.
 :::
 
-## Chi-squared test is an approximation
+## Test of two proportions model, 2
 
--   Reasonable if all expected counts > 5
--   Use Fisher's Exact test otherwise
+-   $X = \frac{p_1-p_2}{se}$
+    -   se is messy
+-   Accept $H_0$ if X is close to zero.
+    -   If $Z(\alpha/2) < X < Z(1-\alpha/2)$
 
-## Fisher's exact test for the Titanic data
+::: {.notes}
+The test statistic is the difference between the two sample proportions. If that difference is small relative to the standard error, then that difference is well within what you'd expect due to sampling error. This means that you should accept the null hypothesis.
+:::
 
-```{r}
-#| label: 14-02-fisher
-#| echo: true
-m2 <- fisher.test(table1)
-m2
-```
+## Limitations
 
-:::notes
-Although the expected counts are much larger than 5, here is the code for running Fisher's Exact test.
+-   Outcome can only have two possible levels
+-   Independent variable must be categorical
+-   Independent variable can only have two possible levels
+-   Only one independent variable
+    -   No method for risk adjustment
+    -   No way to examine interactions
+
+::: {.notes}
+For the right setting, the test of two proportions is fine. It cannot, however handle anything except the simplest setting. Your outcome variable has to be categorical with only two possible levels. Three or more levels, and you can't use this test.
+
+The predictor or independent variable must be categorical. You cannot use this test for a continuous predictor. Even more restrictive is the fact that your independent variable can only have two possible levels. If your categorical predictor has three or more levels, you are out of luck.
+
+You also cannot use this test if you have more than one independent variable. This is a serious limitation. You can't make risk adjustment and you can't investiage interactions.
+:::
+
+## So why teach this test?
+
+-   Appears often in published literature
+-   Always select the simplest model
+    -   But never oversimplify
+
+::: {.notes}
+I still wanted to introduce this test. You will see it used often in research publications. So it helps to be familiar with how the hypotheses are described and how the data is analyzed.
+
+You hear a bit more about logistic regression in a bit logistic regression can handle all the cases that the test of two proportions can. It also has a lot more flexibility. Even so, there is a very good reason to use the test of two proportions over logistic regression when both apply. The test of two proportions is simple and easy to explain. This is worth a lot and is part of the general data analysis strategy that says you should always select the simplest model when you can. But don't oversimplify. If a test doesn't fit, don't try to force fit it in anyway.
+:::
+
+## Logistic regression is very similar to linear regression, 1
+
+-   Works with continuous predictor variables
+-   Works with categorical independent variables
+    -   Even with three of more category levels (indicator variables)
+-   Works with multiple independent variables
+    -   Allows for risk adjustment
+    -   Can investigate interactions
+
+::: {.notes}
+In the next video, you will learn about logistic regression. 
+
+It is very flexible and in may ways is similar to linear regression. It can work with continnuous indepent variables. It can work with categorical independent variables. Your categorical variables can have two levels but it could also have three or more levels. Logistic regression uses indicator variables just like linear regression does.
+
+Logistic regression can accommodate multiple independent variables. This allows you to make risk adjustments. It also gives you the opportunity to check for interactions among your independent variables.
+
+The only major difference between linear and logistic regression is in the outcome variable. In linear regression, the outcome variable is continuous. In logistic regression, the outcome variable is categorical. It also can only have two levels.
+:::
+
+## Logistic regression is very similar to linear regression, 2
+
+-   BUT ...
+    -   Outcome variable must be categorical (only two levels)
+-   Alternatives (beyond the scope of this class)
+    -   Ordinal logistic regression
+    -   Multinomial logistic regression
+
+::: {.notes}
+The only major difference between linear and logistic regression is in the outcome variable. In linear regression, the outcome variable is continuous. In logistic regression, the outcome variable is categorical. It also can only have two levels.
+
+If you have more than two levels, there are two good approaches, ordinal logistic regression and multinomial logistic regression. These are not too difficult but are beyond the scope of this class.
 :::
 
